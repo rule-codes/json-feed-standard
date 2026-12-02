@@ -1,4 +1,4 @@
-# json-feed-standard
+# jsonfeed-org-json-feed
 
 Use this package when you publish or read a JSON Feed. Start from `JSONFeed.Feed` and add `JSONFeed.Item` values. Add the `JSON Feed Foundation Integration` product to encode and decode the JSON document. If you publish an RSS 2.0 feed instead, use swift-rss-standard.
 

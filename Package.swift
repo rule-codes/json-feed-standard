@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "json-feed-standard",
+    name: "jsonfeed-org-json-feed",
     platforms: [
         .macOS(.v27),
         .iOS(.v27),
