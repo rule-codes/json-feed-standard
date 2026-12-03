@@ -4,7 +4,7 @@ import RFC_3986_Foundation_Integration
 import RFC_5322
 import RFC_5322_Foundation_Integration
 import RFC_5646
-import URI_Standard
+import URI
 
 extension JSONFeed.Item: Encodable, Decodable {
 

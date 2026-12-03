@@ -1,7 +1,7 @@
 public import JSON_Feed_Standard
 import RFC_3986_Foundation_Integration
 import RFC_9110
-import URI_Standard
+import URI
 
 extension JSONFeed.Attachment: Encodable, Decodable {
 

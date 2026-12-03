@@ -3,7 +3,7 @@ import RFC_5322
 import RFC_5646
 import RFC_9110
 import Testing
-import URI_Standard
+import URI
 
 @Suite
 struct `JSONFeed Tests` {

@@ -1,6 +1,6 @@
 public import RFC_5322
 public import RFC_5646
-public import URI_Standard
+public import URI
 
 extension JSONFeed {
 

@@ -21,7 +21,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/uri-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5322", branch: "main"),
@@ -32,7 +32,7 @@ let package = Package(
         .target(
             name: "JSON Feed Standard",
             dependencies: [
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
@@ -42,7 +42,7 @@ let package = Package(
             name: "JSON Feed Foundation Integration",
             dependencies: [
                 .target(name: "JSON Feed Standard"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
@@ -61,7 +61,7 @@ let package = Package(
             name: "JSON Feed Standard Tests",
             dependencies: [
                 .target(name: "JSON Feed Standard"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
@@ -72,7 +72,7 @@ let package = Package(
             dependencies: [
                 .target(name: "JSON Feed Standard"),
                 .target(name: "JSON Feed Foundation Integration"),
-                .product(name: "URI Standard", package: "uri-standard"),
+                .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
             ]

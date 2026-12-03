@@ -1,5 +1,5 @@
 public import RFC_9110
-public import URI_Standard
+public import URI
 
 extension JSONFeed {
 

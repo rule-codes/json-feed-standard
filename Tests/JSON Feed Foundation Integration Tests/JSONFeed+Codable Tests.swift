@@ -4,7 +4,7 @@ import JSON_Feed_Standard
 import RFC_5322
 import RFC_9110
 import Testing
-import URI_Standard
+import URI
 
 @Suite
 struct `JSONFeed+Codable Tests` {
