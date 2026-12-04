@@ -1,3 +1,4 @@
+import Calendar_Gregorian
 public import JSON_Feed_Standard
 import RFC_3339
 import RFC_3986_Foundation_Integration
@@ -117,7 +118,7 @@ extension IETF.RFC.`5322`.DateTime {
         do throws(IETF.RFC.`3339`.Offset.Error) {
             let offset = try IETF.RFC.`3339`.Offset(seconds: offsetSeconds)
             return IETF.RFC.`3339`.DateTime(
-                time: Gregorian.DateTime(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
+                time: Calendar.Gregorian.DateTime(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
                 offset: offset
             )
         } catch {
