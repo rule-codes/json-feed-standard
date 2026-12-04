@@ -1,4 +1,4 @@
-import JSON_Feed_Standard
+import Jsonfeed_JSON_Feed
 import RFC_5322
 import RFC_5646
 import RFC_9110

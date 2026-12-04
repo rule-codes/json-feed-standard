@@ -12,15 +12,22 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "JSON Feed Standard",
-            targets: ["JSON Feed Standard"]
+            name: "Jsonfeed JSON Feed",
+            targets: ["Jsonfeed JSON Feed"]
         ),
         .library(
-            name: "JSON Feed Foundation Integration",
-            targets: ["JSON Feed Foundation Integration"]
+            name: "Jsonfeed JSON Feed Foundation Integration",
+            targets: ["Jsonfeed JSON Feed Foundation Integration"]
         ),
     ],
+    traits: [
+        .trait(
+            name: "Foundation",
+            description: "Codable conformances of the JSON Feed types (Jsonfeed JSON Feed Foundation Integration)"
+        )
+    ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/uri", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
@@ -31,8 +38,9 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "JSON Feed Standard",
+            name: "Jsonfeed JSON Feed",
             dependencies: [
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
@@ -40,9 +48,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "JSON Feed Foundation Integration",
+            name: "Jsonfeed JSON Feed Foundation Integration",
             dependencies: [
-                .target(name: "JSON Feed Standard"),
+                .target(name: "Jsonfeed JSON Feed"),
                 .product(name: "URI", package: "uri"),
                 .product(name: "RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "Calendar Gregorian", package: "calendar"),
@@ -60,9 +68,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "JSON Feed Standard Tests",
+            name: "Jsonfeed JSON Feed Tests",
             dependencies: [
-                .target(name: "JSON Feed Standard"),
+                .target(name: "Jsonfeed JSON Feed"),
                 .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
@@ -70,10 +78,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "JSON Feed Foundation Integration Tests",
+            name: "Jsonfeed JSON Feed Foundation Integration Tests",
             dependencies: [
-                .target(name: "JSON Feed Standard"),
-                .target(name: "JSON Feed Foundation Integration"),
+                .target(name: "Jsonfeed JSON Feed"),
+                .target(name: "Jsonfeed JSON Feed Foundation Integration"),
                 .product(name: "URI", package: "uri"),
                 .product(name: "RFC 5322", package: "ietf-rfc-5322"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),
