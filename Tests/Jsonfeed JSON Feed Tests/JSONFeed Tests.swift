@@ -1,9 +1,10 @@
+import Cardinal
 import Jsonfeed_JSON_Feed
+import RFC_3986
 import RFC_5322
 import RFC_5646
 import RFC_9110
 import Testing
-import URI
 
 @Suite
 struct `JSONFeed Tests` {
@@ -21,18 +22,18 @@ struct `JSONFeed Tests` {
     func `a feed carries every optional element`() throws {
         let feed = JSONFeed.Feed(
             title: "My Test Feed",
-            homePageURL: try URI("https://example.com"),
-            feedURL: try URI("https://example.com/feed.json"),
+            homePageURL: try IETF.RFC.`3986`.URI("https://example.com"),
+            feedURL: try IETF.RFC.`3986`.URI("https://example.com/feed.json"),
             description: "A test feed",
             userComment: "This is a test",
-            nextURL: try URI("https://example.com/feed/2.json"),
-            icon: try URI("https://example.com/icon.png"),
-            favicon: try URI("https://example.com/favicon.ico"),
+            nextURL: try IETF.RFC.`3986`.URI("https://example.com/feed/2.json"),
+            icon: try IETF.RFC.`3986`.URI("https://example.com/icon.png"),
+            favicon: try IETF.RFC.`3986`.URI("https://example.com/favicon.ico"),
             authors: [
                 JSONFeed.Author(
                     name: "John Doe",
-                    url: try URI("https://johndoe.com"),
-                    avatar: try URI("https://johndoe.com/avatar.jpg")
+                    url: try IETF.RFC.`3986`.URI("https://johndoe.com"),
+                    avatar: try IETF.RFC.`3986`.URI("https://johndoe.com/avatar.jpg")
                 )
             ],
             language: try IETF.RFC.`5646`.Tag("en-US"),
@@ -40,7 +41,7 @@ struct `JSONFeed Tests` {
             hubs: [
                 JSONFeed.Hub(
                     type: "WebSub",
-                    url: try URI("https://example.com/hub")
+                    url: try IETF.RFC.`3986`.URI("https://example.com/hub")
                 )
             ]
         )
@@ -59,7 +60,7 @@ struct `JSONFeed Tests` {
     func `an item carries HTML content`() throws {
         let item = try JSONFeed.Item(
             id: "1",
-            url: try URI("https://example.com/post1"),
+            url: try IETF.RFC.`3986`.URI("https://example.com/post1"),
             title: "Test Post",
             contentHTML: "<p>Hello, world!</p>"
         )
@@ -110,14 +111,14 @@ struct `JSONFeed Tests` {
         let date = try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1)
         let item = try JSONFeed.Item(
             id: "5",
-            url: try URI("https://example.com/post5"),
-            externalURL: try URI("https://external.com/reference"),
+            url: try IETF.RFC.`3986`.URI("https://example.com/post5"),
+            externalURL: try IETF.RFC.`3986`.URI("https://external.com/reference"),
             title: "Complete Post",
             contentHTML: "<p>Content</p>",
             contentText: "Content",
             summary: "A summary",
-            image: try URI("https://example.com/image.jpg"),
-            bannerImage: try URI("https://example.com/banner.jpg"),
+            image: try IETF.RFC.`3986`.URI("https://example.com/image.jpg"),
+            bannerImage: try IETF.RFC.`3986`.URI("https://example.com/banner.jpg"),
             datePublished: date,
             dateModified: date,
             authors: [
@@ -127,7 +128,7 @@ struct `JSONFeed Tests` {
             language: try IETF.RFC.`5646`.Tag("en"),
             attachments: [
                 JSONFeed.Attachment(
-                    url: try URI("https://example.com/file.mp3"),
+                    url: try IETF.RFC.`3986`.URI("https://example.com/file.mp3"),
                     mimeType: .mp3,
                     title: "Audio File",
                     sizeInBytes: 1_024_000,
@@ -152,8 +153,8 @@ struct `JSONFeed Tests` {
     func `an author names a person and their pages`() throws {
         let author = JSONFeed.Author(
             name: "Test Author",
-            url: try URI("https://author.com"),
-            avatar: try URI("https://author.com/avatar.jpg")
+            url: try IETF.RFC.`3986`.URI("https://author.com"),
+            avatar: try IETF.RFC.`3986`.URI("https://author.com/avatar.jpg")
         )
 
         #expect(author.name == "Test Author")
@@ -172,7 +173,7 @@ struct `JSONFeed Tests` {
     @Test
     func `an attachment describes an enclosed file`() throws {
         let attachment = JSONFeed.Attachment(
-            url: try URI("https://example.com/video.mp4"),
+            url: try IETF.RFC.`3986`.URI("https://example.com/video.mp4"),
             mimeType: .mp4,
             title: "Video",
             sizeInBytes: 5_242_880,
@@ -189,7 +190,7 @@ struct `JSONFeed Tests` {
     @Test
     func `an attachment states its duration as a Duration`() throws {
         let attachment = JSONFeed.Attachment(
-            url: try URI("https://example.com/audio.mp3"),
+            url: try IETF.RFC.`3986`.URI("https://example.com/audio.mp3"),
             mimeType: .mp3,
             duration: .seconds(300)
         )
@@ -202,7 +203,7 @@ struct `JSONFeed Tests` {
     func `a hub names a push protocol and endpoint`() throws {
         let hub = JSONFeed.Hub(
             type: "WebSub",
-            url: try URI("https://hub.example.com")
+            url: try IETF.RFC.`3986`.URI("https://hub.example.com")
         )
 
         #expect(hub.type == "WebSub")

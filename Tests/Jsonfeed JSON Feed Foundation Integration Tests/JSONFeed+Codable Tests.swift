@@ -1,12 +1,13 @@
 #if Foundation
 
+    import Cardinal
     import Foundation
     import Jsonfeed_JSON_Feed
     import Jsonfeed_JSON_Feed_Foundation_Integration
     import RFC_5322
     import RFC_9110
     import Testing
-    import URI
+    import RFC_3986
 
     @Suite
     struct `JSONFeed+Codable Tests` {
@@ -15,13 +16,13 @@
         func `a feed round trips through JSON`() throws {
             let feed = JSONFeed.Feed(
                 title: "My Blog",
-                homePageURL: try URI("https://example.com"),
-                feedURL: try URI("https://example.com/feed.json"),
+                homePageURL: try IETF.RFC.`3986`.URI("https://example.com"),
+                feedURL: try IETF.RFC.`3986`.URI("https://example.com/feed.json"),
                 authors: ["Jane Doe"],
                 items: [
                     try JSONFeed.Item(
                         id: "1",
-                        url: try URI("https://example.com/post1"),
+                        url: try IETF.RFC.`3986`.URI("https://example.com/post1"),
                         title: "First Post",
                         contentHTML: "<p>Hello, world!</p>",
                         datePublished: try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1)
@@ -98,7 +99,7 @@
         @Test
         func `an attachment codes its duration in seconds`() throws {
             let attachment = JSONFeed.Attachment(
-                url: try URI("https://example.com/audio.mp3"),
+                url: try IETF.RFC.`3986`.URI("https://example.com/audio.mp3"),
                 mimeType: .mp3,
                 duration: .seconds(180)
             )

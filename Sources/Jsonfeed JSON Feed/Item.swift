@@ -1,6 +1,6 @@
+public import RFC_3986
 public import RFC_5322
 public import RFC_5646
-public import URI
 
 extension JSONFeed {
 
@@ -8,9 +8,9 @@ extension JSONFeed {
 
         public let id: String
 
-        public let url: URI?
+        public let url: IETF.RFC.`3986`.URI?
 
-        public let externalURL: URI?
+        public let externalURL: IETF.RFC.`3986`.URI?
 
         public let title: String?
 
@@ -20,9 +20,9 @@ extension JSONFeed {
 
         public let summary: String?
 
-        public let image: URI?
+        public let image: IETF.RFC.`3986`.URI?
 
-        public let bannerImage: URI?
+        public let bannerImage: IETF.RFC.`3986`.URI?
 
         public let datePublished: IETF.RFC.`5322`.Date?
 
@@ -39,14 +39,14 @@ extension JSONFeed {
         @_disfavoredOverload
         public init(
             id: String,
-            url: URI? = nil,
-            externalURL: URI? = nil,
+            url: IETF.RFC.`3986`.URI? = nil,
+            externalURL: IETF.RFC.`3986`.URI? = nil,
             title: String? = nil,
             contentHTML: String? = nil,
             contentText: String? = nil,
             summary: String? = nil,
-            image: URI? = nil,
-            bannerImage: URI? = nil,
+            image: IETF.RFC.`3986`.URI? = nil,
+            bannerImage: IETF.RFC.`3986`.URI? = nil,
             datePublished: IETF.RFC.`5322`.Date? = nil,
             dateModified: IETF.RFC.`5322`.Date? = nil,
             authors: [Author]? = nil,

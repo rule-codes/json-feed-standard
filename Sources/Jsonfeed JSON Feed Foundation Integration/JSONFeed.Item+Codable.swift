@@ -7,7 +7,7 @@
     import RFC_5322
     import RFC_5322_Foundation_Integration
     import RFC_5646
-    import URI
+    import RFC_3986
 
     extension JSONFeed.Item: Encodable, Decodable {
 
@@ -34,14 +34,14 @@
 
             try self.init(
                 id: try container.decode(String.self, forKey: .id),
-                url: try container.decodeIfPresent(URI.self, forKey: .url),
-                externalURL: try container.decodeIfPresent(URI.self, forKey: .externalURL),
+                url: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .url),
+                externalURL: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .externalURL),
                 title: try container.decodeIfPresent(String.self, forKey: .title),
                 contentHTML: try container.decodeIfPresent(String.self, forKey: .contentHTML),
                 contentText: try container.decodeIfPresent(String.self, forKey: .contentText),
                 summary: try container.decodeIfPresent(String.self, forKey: .summary),
-                image: try container.decodeIfPresent(URI.self, forKey: .image),
-                bannerImage: try container.decodeIfPresent(URI.self, forKey: .bannerImage),
+                image: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .image),
+                bannerImage: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .bannerImage),
                 datePublished: try Self.date(
                     container.decodeIfPresent(String.self, forKey: .datePublished),
                     in: container,

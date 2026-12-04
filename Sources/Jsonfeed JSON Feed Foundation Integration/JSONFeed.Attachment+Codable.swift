@@ -4,7 +4,7 @@
     import Cardinal
     import RFC_3986_Foundation_Integration
     import RFC_9110
-    import URI
+    import RFC_3986
 
     extension JSONFeed.Attachment: Encodable, Decodable {
 
@@ -20,7 +20,7 @@
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
             self.init(
-                url: try container.decode(URI.self, forKey: .url),
+                url: try container.decode(IETF.RFC.`3986`.URI.self, forKey: .url),
                 mimeType: try container.decode(IETF.RFC.`9110`.MediaType.self, forKey: .mimeType),
                 title: try container.decodeIfPresent(String.self, forKey: .title),
                 sizeInBytes: try container.decodeIfPresent(UInt.self, forKey: .sizeInBytes).map(Cardinal.init),

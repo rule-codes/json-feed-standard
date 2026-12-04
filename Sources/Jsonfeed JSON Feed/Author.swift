@@ -1,4 +1,4 @@
-public import URI
+public import RFC_3986
 
 extension JSONFeed {
 
@@ -6,14 +6,14 @@ extension JSONFeed {
 
         public let name: String?
 
-        public let url: URI?
+        public let url: IETF.RFC.`3986`.URI?
 
-        public let avatar: URI?
+        public let avatar: IETF.RFC.`3986`.URI?
 
         public init(
             name: String? = nil,
-            url: URI? = nil,
-            avatar: URI? = nil
+            url: IETF.RFC.`3986`.URI? = nil,
+            avatar: IETF.RFC.`3986`.URI? = nil
         ) {
             self.name = name
             self.url = url

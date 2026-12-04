@@ -1,27 +1,27 @@
+public import RFC_3986
 public import RFC_5646
-public import URI
 
 extension JSONFeed {
 
     public struct Feed: Hashable, Sendable {
 
-        public let version: URI
+        public let version: IETF.RFC.`3986`.URI
 
         public let title: String
 
-        public let homePageURL: URI?
+        public let homePageURL: IETF.RFC.`3986`.URI?
 
-        public let feedURL: URI?
+        public let feedURL: IETF.RFC.`3986`.URI?
 
         public let description: String?
 
         public let userComment: String?
 
-        public let nextURL: URI?
+        public let nextURL: IETF.RFC.`3986`.URI?
 
-        public let icon: URI?
+        public let icon: IETF.RFC.`3986`.URI?
 
-        public let favicon: URI?
+        public let favicon: IETF.RFC.`3986`.URI?
 
         public let authors: [Author]?
 
@@ -35,15 +35,15 @@ extension JSONFeed {
 
         @_disfavoredOverload
         public init(
-            version: URI = JSONFeed.Feed.currentVersion,
+            version: IETF.RFC.`3986`.URI = JSONFeed.Feed.currentVersion,
             title: String,
-            homePageURL: URI? = nil,
-            feedURL: URI? = nil,
+            homePageURL: IETF.RFC.`3986`.URI? = nil,
+            feedURL: IETF.RFC.`3986`.URI? = nil,
             description: String? = nil,
             userComment: String? = nil,
-            nextURL: URI? = nil,
-            icon: URI? = nil,
-            favicon: URI? = nil,
+            nextURL: IETF.RFC.`3986`.URI? = nil,
+            icon: IETF.RFC.`3986`.URI? = nil,
+            favicon: IETF.RFC.`3986`.URI? = nil,
             authors: [Author]? = nil,
             language: IETF.RFC.`5646`.Tag? = nil,
             expired: Bool? = nil,
@@ -70,7 +70,7 @@ extension JSONFeed {
 
 extension JSONFeed.Feed {
 
-    public static let currentVersion = URI(unchecked: "https://jsonfeed.org/version/1.1")
+    public static let currentVersion = IETF.RFC.`3986`.URI(unchecked: "https://jsonfeed.org/version/1.1")
 
-    public static let legacyVersion = URI(unchecked: "https://jsonfeed.org/version/1")
+    public static let legacyVersion = IETF.RFC.`3986`.URI(unchecked: "https://jsonfeed.org/version/1")
 }

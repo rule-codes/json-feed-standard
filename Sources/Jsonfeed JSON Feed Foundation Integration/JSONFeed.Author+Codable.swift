@@ -2,7 +2,7 @@
 
     public import Jsonfeed_JSON_Feed
     import RFC_3986_Foundation_Integration
-    import URI
+    import RFC_3986
 
     extension JSONFeed.Author: Encodable, Decodable {
 
@@ -17,8 +17,8 @@
 
             self.init(
                 name: try container.decodeIfPresent(String.self, forKey: .name),
-                url: try container.decodeIfPresent(URI.self, forKey: .url),
-                avatar: try container.decodeIfPresent(URI.self, forKey: .avatar)
+                url: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .url),
+                avatar: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .avatar)
             )
         }
 

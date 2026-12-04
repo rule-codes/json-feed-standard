@@ -3,7 +3,7 @@
     public import Jsonfeed_JSON_Feed
     import RFC_3986_Foundation_Integration
     import RFC_5646
-    import URI
+    import RFC_3986
 
     extension JSONFeed.Feed: Encodable, Decodable {
 
@@ -27,7 +27,7 @@
         public init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
 
-            let version = try container.decode(URI.self, forKey: .version)
+            let version = try container.decode(IETF.RFC.`3986`.URI.self, forKey: .version)
 
             guard
                 version == JSONFeed.Feed.currentVersion || version == JSONFeed.Feed.legacyVersion
@@ -40,13 +40,13 @@
             self.init(
                 version: version,
                 title: try container.decode(String.self, forKey: .title),
-                homePageURL: try container.decodeIfPresent(URI.self, forKey: .homePageURL),
-                feedURL: try container.decodeIfPresent(URI.self, forKey: .feedURL),
+                homePageURL: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .homePageURL),
+                feedURL: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .feedURL),
                 description: try container.decodeIfPresent(String.self, forKey: .description),
                 userComment: try container.decodeIfPresent(String.self, forKey: .userComment),
-                nextURL: try container.decodeIfPresent(URI.self, forKey: .nextURL),
-                icon: try container.decodeIfPresent(URI.self, forKey: .icon),
-                favicon: try container.decodeIfPresent(URI.self, forKey: .favicon),
+                nextURL: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .nextURL),
+                icon: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .icon),
+                favicon: try container.decodeIfPresent(IETF.RFC.`3986`.URI.self, forKey: .favicon),
                 authors: try container.decodeIfPresent([JSONFeed.Author].self, forKey: .authors),
                 language: Self.language(in: container),
                 expired: try container.decodeIfPresent(Bool.self, forKey: .expired),

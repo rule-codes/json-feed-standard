@@ -1,12 +1,12 @@
 public import Cardinal
+public import RFC_3986
 public import RFC_9110
-public import URI
 
 extension JSONFeed {
 
     public struct Attachment: Hashable, Sendable {
 
-        public let url: URI
+        public let url: IETF.RFC.`3986`.URI
 
         public let mimeType: IETF.RFC.`9110`.MediaType
 
@@ -17,7 +17,7 @@ extension JSONFeed {
         public let durationInSeconds: Cardinal?
 
         public init(
-            url: URI,
+            url: IETF.RFC.`3986`.URI,
             mimeType: IETF.RFC.`9110`.MediaType,
             title: String? = nil,
             sizeInBytes: Cardinal? = nil,
@@ -31,7 +31,7 @@ extension JSONFeed {
         }
 
         public init(
-            url: URI,
+            url: IETF.RFC.`3986`.URI,
             mimeType: IETF.RFC.`9110`.MediaType,
             title: String? = nil,
             sizeInBytes: Cardinal? = nil,
@@ -63,7 +63,7 @@ extension JSONFeed.Attachment {
         message: "pass sizeInBytes and durationInSeconds as Cardinal, such as Cardinal(UInt(clamping: n))"
     )
     public init(
-        url: URI,
+        url: IETF.RFC.`3986`.URI,
         mimeType: IETF.RFC.`9110`.MediaType,
         title: String? = nil,
         sizeInBytes: Int? = nil,
@@ -81,7 +81,7 @@ extension JSONFeed.Attachment {
     @_disfavoredOverload
     @available(*, deprecated, message: "pass sizeInBytes as Cardinal, such as Cardinal(UInt(clamping: n))")
     public init(
-        url: URI,
+        url: IETF.RFC.`3986`.URI,
         mimeType: IETF.RFC.`9110`.MediaType,
         title: String? = nil,
         sizeInBytes: Int?,

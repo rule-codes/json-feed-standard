@@ -1,4 +1,4 @@
-public import URI
+public import RFC_3986
 
 extension JSONFeed {
 
@@ -6,11 +6,11 @@ extension JSONFeed {
 
         public let type: String
 
-        public let url: URI
+        public let url: IETF.RFC.`3986`.URI
 
         public init(
             type: String,
-            url: URI
+            url: IETF.RFC.`3986`.URI
         ) {
             self.type = type
             self.url = url
