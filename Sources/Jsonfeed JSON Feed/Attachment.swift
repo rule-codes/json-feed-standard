@@ -1,6 +1,6 @@
 public import Cardinal
-public import RFC_3986
-public import RFC_9110
+public import IETF_RFC_3986
+public import IETF_RFC_9110
 
 extension JSONFeed {
 

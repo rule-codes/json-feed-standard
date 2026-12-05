@@ -2,9 +2,9 @@
 
     public import Jsonfeed_JSON_Feed
     import Cardinal
-    import RFC_3986_Foundation_Integration
-    import RFC_9110
-    import RFC_3986
+    import IETF_RFC_3986_Foundation_Integration
+    import IETF_RFC_9110
+    import IETF_RFC_3986
 
     extension JSONFeed.Attachment: Encodable, Decodable {
 

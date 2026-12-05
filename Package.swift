@@ -40,28 +40,28 @@ let package = Package(
             name: "Jsonfeed JSON Feed",
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .target(
             name: "Jsonfeed JSON Feed Foundation Integration",
             dependencies: [
                 .target(name: "Jsonfeed JSON Feed"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "Calendar Gregorian", package: "calendar"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(
-                    name: "RFC 3986 Foundation Integration",
+                    name: "IETF RFC 3986 Foundation Integration",
                     package: "ietf-rfc-3986"
                 ),
                 .product(
-                    name: "RFC 5322 Foundation Integration",
+                    name: "IETF RFC 5322 Foundation Integration",
                     package: "ietf-rfc-5322"
                 ),
             ]
@@ -71,10 +71,10 @@ let package = Package(
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Jsonfeed JSON Feed"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
@@ -83,9 +83,9 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal"),
                 .target(name: "Jsonfeed JSON Feed"),
                 .target(name: "Jsonfeed JSON Feed Foundation Integration"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5322", package: "ietf-rfc-5322"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5322", package: "ietf-rfc-5322"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],

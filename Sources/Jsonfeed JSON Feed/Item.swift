@@ -1,6 +1,6 @@
-public import RFC_3986
-public import RFC_5322
-public import RFC_5646
+public import IETF_RFC_3986
+public import IETF_RFC_5322
+public import IETF_RFC_5646
 
 extension JSONFeed {
 
@@ -24,9 +24,9 @@ extension JSONFeed {
 
         public let bannerImage: IETF.RFC.`3986`.URI?
 
-        public let datePublished: IETF.RFC.`5322`.Date?
+        public let datePublished: IETF.RFC.`5322`.DateTime?
 
-        public let dateModified: IETF.RFC.`5322`.Date?
+        public let dateModified: IETF.RFC.`5322`.DateTime?
 
         public let authors: [Author]?
 
@@ -47,8 +47,8 @@ extension JSONFeed {
             summary: String? = nil,
             image: IETF.RFC.`3986`.URI? = nil,
             bannerImage: IETF.RFC.`3986`.URI? = nil,
-            datePublished: IETF.RFC.`5322`.Date? = nil,
-            dateModified: IETF.RFC.`5322`.Date? = nil,
+            datePublished: IETF.RFC.`5322`.DateTime? = nil,
+            dateModified: IETF.RFC.`5322`.DateTime? = nil,
             authors: [Author]? = nil,
             tags: [String]? = nil,
             language: IETF.RFC.`5646`.Tag? = nil,

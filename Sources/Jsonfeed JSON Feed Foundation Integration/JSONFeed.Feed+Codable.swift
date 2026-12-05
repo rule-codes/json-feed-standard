@@ -1,9 +1,9 @@
 #if Foundation
 
     public import Jsonfeed_JSON_Feed
-    import RFC_3986_Foundation_Integration
-    import RFC_5646
-    import RFC_3986
+    import IETF_RFC_3986_Foundation_Integration
+    import IETF_RFC_5646
+    import IETF_RFC_3986
 
     extension JSONFeed.Feed: Encodable, Decodable {
 

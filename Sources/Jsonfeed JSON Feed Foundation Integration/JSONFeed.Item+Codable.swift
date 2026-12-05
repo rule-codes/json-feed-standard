@@ -2,12 +2,12 @@
 
     import Calendar_Gregorian
     public import Jsonfeed_JSON_Feed
-    import RFC_3339
-    import RFC_3986_Foundation_Integration
-    import RFC_5322
-    import RFC_5322_Foundation_Integration
-    import RFC_5646
-    import RFC_3986
+    import IETF_RFC_3339
+    import IETF_RFC_3986_Foundation_Integration
+    import IETF_RFC_5322
+    import IETF_RFC_5322_Foundation_Integration
+    import IETF_RFC_5646
+    import IETF_RFC_3986
 
     extension JSONFeed.Item: Encodable, Decodable {
 
@@ -89,12 +89,12 @@
             _ string: String?,
             in container: KeyedDecodingContainer<CodingKeys>,
             forKey key: CodingKeys
-        ) throws(DecodingError) -> IETF.RFC.`5322`.Date? {
+        ) throws(DecodingError) -> IETF.RFC.`5322`.DateTime? {
             guard let string else {
                 return nil
             }
             do throws(IETF.RFC.`3339`.DateTime.Error) {
-                return IETF.RFC.`5322`.Date(rfc3339: try IETF.RFC.`3339`.DateTime(string))
+                return IETF.RFC.`5322`.DateTime(rfc3339: try IETF.RFC.`3339`.DateTime(string))
             } catch {
                 throw DecodingError.dataCorruptedError(
                     forKey: key,
@@ -110,7 +110,7 @@
         fileprivate init(rfc3339 dateTime: IETF.RFC.`3339`.DateTime) {
             let offset = dateTime.offset.seconds
             self.init(
-                secondsSinceEpoch: Int(dateTime.time.secondsSinceEpoch) - offset,
+                secondsSinceEpoch: Int(dateTime.time.seconds) - offset,
                 timezoneOffsetSeconds: offset
             )
         }
@@ -120,7 +120,7 @@
             do throws(IETF.RFC.`3339`.Offset.Error) {
                 let offset = try IETF.RFC.`3339`.Offset(seconds: offsetSeconds)
                 return IETF.RFC.`3339`.DateTime(
-                    time: Calendar.Gregorian.DateTime(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
+                    time: Calendar.Gregorian.Moment(secondsSinceEpoch: secondsSinceEpoch + offsetSeconds),
                     offset: offset
                 )
             } catch {

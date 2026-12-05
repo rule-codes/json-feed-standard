@@ -4,10 +4,10 @@
     import Foundation
     import Jsonfeed_JSON_Feed
     import Jsonfeed_JSON_Feed_Foundation_Integration
-    import RFC_5322
-    import RFC_9110
+    import IETF_RFC_5322
+    import IETF_RFC_9110
     import Testing
-    import RFC_3986
+    import IETF_RFC_3986
 
     @Suite
     struct `JSONFeed+Codable Tests` {
@@ -25,7 +25,7 @@
                         url: try IETF.RFC.`3986`.URI("https://example.com/post1"),
                         title: "First Post",
                         contentHTML: "<p>Hello, world!</p>",
-                        datePublished: try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1)
+                        datePublished: try IETF.RFC.`5322`.DateTime(year: 2025, month: 1, day: 1)
                     )
                 ]
             )
@@ -135,8 +135,8 @@
             let item = try JSONFeed.Item(
                 id: "1",
                 contentText: "Hello",
-                datePublished: try IETF.RFC.`5322`.Date(year: 2025, month: 1, day: 1),
-                dateModified: try IETF.RFC.`5322`.Date(
+                datePublished: try IETF.RFC.`5322`.DateTime(year: 2025, month: 1, day: 1),
+                dateModified: try IETF.RFC.`5322`.DateTime(
                     year: 2025,
                     month: 1,
                     day: 2,
